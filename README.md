@@ -1,10 +1,10 @@
-# Factures Local
+﻿# Factures Local
 
 **Un agent IA 100 % local qui transforme une phrase en facture PDF.**
 
 Décrivez votre prestation en langage naturel — *« le client s'appelle Atelier Lumière, 3 jours de graphisme à 500 €/jour, plus 35 € de taxi »* — et l'agent remplit le formulaire, génère la facture PDF fidèle au modèle, et tout reste sur votre machine.
 
-> Projet soumis au [ASUS Agent Computer Challenge](https://www.asus.com/microsite/agent-computer/fr/) — catégorie **High-End**.
+> Projet soumis au [ASUS Agent Computer Challenge](https://www.asus.com/microsite/agent-computer/fr/) — catégorie **Developer**.
 > #ASUSAgentComputer #AgenticAI #LocalAI #AgentPC
 
 ---
@@ -42,7 +42,7 @@ Aucun prérequis. Le script d'installation détecte votre matériel et télécha
 - Installe les dépendances (flask, reportlab, PyMuPDF)
 - Détecte votre GPU (NVIDIA → CUDA, AMD → Vulkan, sinon CPU)
 - Télécharge le bon build de llama.cpp (~200 MB)
-- Télécharge le modèle Qwen3.5 4B (~2.6 GB)
+- Télécharge le modèle Qwen3.5 (4B ~2.6 Go ou 9B ~6 Go, au choix)
 
 Le navigateur s'ouvre automatiquement sur `http://localhost:5000`.
 
@@ -99,7 +99,7 @@ Flux de données : `app.js` ⇄ `server.py` (HTTP local, port 5000) → `core/ge
 
 ## Moteur IA — llama.cpp
 
-Le modèle **Qwen3.5 4B** (Q4_K_M, 2.6 GB) tourne via `llama-server.exe` en mode API OpenAI. L'option `--reasoning off` désactive le mode « thinking » du modèle : il répond directement en JSON sans phase de raisonnement interne.
+Le modèle **Qwen3.5** (4B ~2.6 Go ou 9B ~6 Go, Q4_K_M) tourne via `llama-server.exe` en mode API OpenAI. L'option `--reasoning off` désactive le mode « thinking » du modèle : il répond directement en JSON sans phase de raisonnement interne.
 
 Compatible **NVIDIA** (CUDA), **AMD** (Vulkan) et **CPU** (sans GPU).
 
@@ -123,7 +123,7 @@ MIT — voir [LICENSE](LICENSE).
 
 **Factures Local is a 100 % local AI agent that turns plain sentences into invoice PDFs.** Describe your work in natural language and the agent fills the form, renders a pixel-calibrated invoice PDF, and keeps every byte on your machine — client data and bank details never leave it.
 
-The LLM runs locally through [llama.cpp](https://github.com/ggml-org/llama.cpp) (Qwen3.5 4B, no cloud API, no per-token cost), the PDF engine is ReportLab with layout constants measured in points against real invoices, and the preview is rendered with PyMuPDF. State (counter, history, clients) lives in a local JSON file.
+The LLM runs locally through [llama.cpp](https://github.com/ggml-org/llama.cpp) (Qwen3.5 4B or 9B, no cloud API, no per-token cost), the PDF engine is ReportLab with layout constants measured in points against real invoices, and the preview is rendered with PyMuPDF. State (counter, history, clients) lives in a local JSON file.
 
 **One folder, one double-click, zero external dependencies.** Works on NVIDIA (CUDA), AMD (Vulkan), and CPU.
 
